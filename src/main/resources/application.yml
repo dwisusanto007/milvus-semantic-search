@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: milvus-semantic-search
+
+server:
+  port: 8080
+
+milvus:
+  uri: ${MILVUS_URI:http://localhost:19530}
+  token: ${MILVUS_TOKEN:root:Milvus}
+  connect-timeout-ms: 10000
+  collection:
+    name: bank_knowledge_base
+    dimension: 384
+    max-content-length: 8192
+    index-type: HNSW
+    metric-type: COSINE
+    hnsw-m: 16
+    hnsw-ef-construction: 200
+
+embedding:
+  # hashing: deterministic, no model, no network. Default so the project runs anywhere.
+  # remote:  any OpenAI-compatible /v1/embeddings endpoint.
+  provider: ${EMBEDDING_PROVIDER:hashing}
+  remote:
+    base-url: ${EMBEDDING_BASE_URL:http://localhost:11434}
+    api-key: ${EMBEDDING_API_KEY:}
+    model: ${EMBEDDING_MODEL:all-minilm}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.dwisusanto.semanticsearch: DEBUG
+    io.milvus: INFO
